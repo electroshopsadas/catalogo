@@ -352,7 +352,7 @@ const PROMO=new Set();
 let OF=null;
 const ofOn=()=>!!OF&&Date.now()<Date.parse(OF.hasta);
 const ofL=id=>!!OF&&!!OF.items&&[].concat(OF.lista).includes(id);
-let ALL=[],state={cat:"jbl",sub:"",q:"",sort:"def",shown:48};
+let ALL=[],state={cat:"jbl",sub:"",q:"",sort:"def",shown:100000};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 
@@ -407,7 +407,7 @@ function render(){
 let slideT;
 function rotateSlides(){clearInterval(slideT);const sl=[...document.querySelectorAll("#lbanner .slide")];if(sl.length<2) return;const dt=[...document.querySelectorAll("#lbanner .dots i")];let k=0;
   slideT=setInterval(()=>{sl[k].classList.remove("on");dt[k]&&dt[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on");dt[k]&&dt[k].classList.add("on")},4000)}
-function setCat(id){state.cat=id;state.sub="";state.shown=48;state.q="";$("#q").value="";render();
+function setCat(id){state.cat=id;state.sub="";state.shown=100000;state.q="";$("#q").value="";render();
   try{history.replaceState(null,"","#"+id)}catch(e){}}
 
 $("#upd").textContent=CFG.actualizado;
@@ -469,10 +469,10 @@ function arrows(){const t=$("#tabs"),w=$("#tabs-wrap");const start=t.scrollLeft<
 $("#tabs").addEventListener("scroll",arrows,{passive:true});window.addEventListener("resize",arrows);
 $("#arr-l").addEventListener("click",()=>{const t=$("#tabs");t.scrollBy({left:-t.clientWidth*0.7})});
 $("#arr-r").addEventListener("click",()=>{const t=$("#tabs");t.scrollBy({left:t.clientWidth*0.7})});
-$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){state.sub=b.dataset.sub;state.shown=48;render()}});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){state.sub=b.dataset.sub;state.shown=100000;render()}});
 $("#sort").addEventListener("change",e=>{state.sort=e.target.value;render()});
 $("#more").addEventListener("click",()=>{state.shown+=48;render()});
-let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();state.shown=48;render()},150)});
+let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();state.shown=100000;render()},150)});
 
 // Cotización USDT: la actualiza GitHub a las 9:00 y 21:00 (sitio/cotizacion.json). Si no carga, queda la de CFG.
 fetch("cotizacion.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
